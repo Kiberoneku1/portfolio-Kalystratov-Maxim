@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим | Портфолио</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --accent: #00ff00;
+            --card-bg: #f5f5f5;
+            --border: #cccccc;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --glow: rgba(0, 255, 0, 0.3);
+            --terminal-green: #00ff41;
+        }
+
+        .dark-theme {
+            --bg: #0a0a0a;
+            --text: #ffffff;
+            --accent: #00ff41;
+            --card-bg: #1a1a1a;
+            --border: #333333;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --glow: rgba(0, 255, 65, 0.2);
+            --terminal-green: #00ff41;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace, 'Fira Code', Consolas, monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* Terminal-style scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 6px;
+            border: 2px solid var(--bg);
+        }
+
+        /* Glitch effect */
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--accent);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--accent), 2px 0 #ff0000;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(42px, 9999px, 44px, 0); }
+            5% { clip: rect(12px, 9999px, 59px, 0); }
+            10% { clip: rect(48px, 9999px, 29px, 0); }
+            15% { clip: rect(42px, 9999px, 73px, 0); }
+            20% { clip: rect(63px, 9999px, 27px, 0); }
+            25% { clip: rect(34px, 9999px, 55px, 0); }
+            30% { clip: rect(86px, 9999px, 73px, 0); }
+            35% { clip: rect(20px, 9999px, 69px, 0); }
+            40% { clip: rect(26px, 9999px, 10px, 0); }
+            45% { clip: rect(29px, 9999px, 34px, 0); }
+            50% { clip: rect(40px, 9999px, 47px, 0); }
+            55% { clip: rect(52px, 9999px, 33px, 0); }
+            60% { clip: rect(25px, 9999px, 61px, 0); }
+            65% { clip: rect(68px, 9999px, 77px, 0); }
+            70% { clip: rect(37px, 9999px, 20px, 0); }
+            75% { clip: rect(4px, 9999px, 17px, 0); }
+            80% { clip: rect(2px, 9999px, 35px, 0); }
+            85% { clip: rect(23px, 9999px, 71px, 0); }
+            90% { clip: rect(66px, 9999px, 40px, 0); }
+            95% { clip: rect(82px, 9999px, 4px, 0); }
+            100% { clip: rect(48px, 9999px, 43px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 72px, 0); }
+            10% { clip: rect(73px, 9999px, 32px, 0); }
+            15% { clip: rect(62px, 9999px, 67px, 0); }
+            20% { clip: rect(83px, 9999px, 27px, 0); }
+            25% { clip: rect(74px, 9999px, 55px, 0); }
+            30% { clip: rect(6px, 9999px, 73px, 0); }
+            35% { clip: rect(40px, 9999px, 69px, 0); }
+            40% { clip: rect(46px, 9999px, 10px, 0); }
+            45% { clip: rect(49px, 9999px, 34px, 0); }
+            50% { clip: rect(60px, 9999px, 47px, 0); }
+            55% { clip: rect(72px, 9999px, 33px, 0); }
+            60% { clip: rect(45px, 9999px, 61px, 0); }
+            65% { clip: rect(88px, 9999px, 77px, 0); }
+            70% { clip: rect(57px, 9999px, 20px, 0); }
+            75% { clip: rect(24px, 9999px, 17px, 0); }
+            80% { clip: rect(22px, 9999px, 35px, 0); }
+            85% { clip: rect(43px, 9999px, 71px, 0); }
+            90% { clip: rect(86px, 9999px, 40px, 0); }
+            95% { clip: rect(102px, 9999px, 4px, 0); }
+            100% { clip: rect(68px, 9999px, 43px, 0); }
+        }
+
+        /* Scanlines */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent);
+            color: var(--bg);
+            box-shadow: 0 0 10px var(--glow);
+        }
+
+        /* Main */
+        main {
+            margin-top: 6rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        .hero p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .hero-media {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--border);
+            box-shadow: 0 0 20px var(--shadow);
+            display: block;
+        }
+
+        .hero-video {
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--border);
+            box-shadow: 0 0 20px var(--shadow);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-category h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: '>';
+            position: absolute;
+            left: -15px;
+            color: var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .project-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .philosophy {
+            font-style: italic;
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            background-color: rgba(0, 255, 65, 0.05);
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem;
+            background-color: rgba(10, 10, 10, 0.9);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .author {
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* Terminal typing effect */
+        .terminal::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.05;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                flex-direction: column;
+            }
+            
+            main {
+                margin-top: 5rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Background -->
+    <canvas id="matrixRain" class="matrix-rain"></canvas>
+
+    <header>
+        <div class="logo glitch" data-text="МАКСИМ">МАКСИМ</div>
+        <nav class="nav-links">
+            <a href="#about">Обо мне</a>
+            <a href="#skills">Навыки</a>
+            <a href="#projects">Проекты</a>
+            <a href="#philosophy">Философия</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle">Сменить тему</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="terminal">Максим | Full-Spectrum Creator</h1>
+                <p>Ученик школы программирования <strong>KIBERone</strong>, сочетающий техническую глубину с художественной смелостью. Работаю на стыке кода, дизайна и нарратива — от текстовых игр до 3D-вселенных и нейросетевых экспериментов.</p>
+                
+                <div class="hero-tags">
+                    <span class="tag">Стимпанк</span>
+                    <span class="tag">Магический реализм</span>
+                    <span class="tag">Абсурд</span>
+                    <span class="tag">Символизм</span>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="hero.png" alt="Максим" class="hero-image" id="heroImage">
+                <video src="video.mp4" class="hero-video" id="heroVideo" muted loop></video>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Технологический арсенал</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Языки программирования</h3>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                        <li>Java</li>
+                        <li>C#</li>
+                        <li>C++</li>
+                        <li>Go (Golang)</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Фронтенд & Веб</h3>
+                    <ul class="skill-list">
+                        <li>React</li>
+                        <li>HTML/CSS</li>
+                        <li>Figma</li>
+                        <li>Telegram Bot API</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Бэкенд & Базы данных</h3>
+                    <ul class="skill-list">
+                        <li>PHP + SQL</li>
+                        <li>Go (Golang)</li>
+                        <li>REST-архитектура</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>ИИ & Автоматизация</h3>
+                    <ul class="skill-list">
+                        <li>Нейросети</li>
+                        <li>GoBot</li>
+                        <li>Автоматизация задач</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Геймдев & 3D</h3>
+                    <ul class="skill-list">
+                        <li>Unity</li>
+                        <li>Roblox (создание карт)</li>
+                        <li>Blender</li>
+                        <li>Tinkercad</li>
+                        <li>COMPAS 3D</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3>Дизайн & Визуал</h3>
+                    <ul class="skill-list">
+                        <li>Figma</li>
+                        <li>Photoshop</li>
+                        <li>Krita</li>
+                        <li>Adobe Illustrator</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title">Проекты</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Текстовая игра на Python</h3>
+                    <p>Интерактивная визуальная новелла в стиле тёмной фэнтези-сказки с ветвящимся сюжетом и архетипическими персонажами.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Telegram-бот с характером</h3>
+                    <p>Не просто утилита, а персонаж с внутренним миром, юмором и абсурдистскими диалогами.</p>
+                </div>
+                <div class="project-card">
+                    <h3>3D-прототип в стимпанк-стиле</h3>
+                    <p>Механический город, где пар и магнетизм управляют не только машинами, но и судьбами.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Roblox-мир с социальным подтекстом</h3>
+                    <p>«Школа будущего», где система образования — живой организм с квестами-метафорами.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="section">
+            <h2 class="section-title">Философия создания</h2>
+            <div class="philosophy">
+                «Чем сложнее технология — тем важнее, чтобы она дышала. Я не просто собираю функции — я создаю миры, где код, дизайн и сюжет работают как единый организм. Абсурд — не ошибка, а метод. Символ — не декор, а язык.»
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="copyright">© 2025 Все права защищены. Сайт создан для демонстрации портфолио.</div>
+        <div class="author">Автор портфолио и создатель сайта: Максим</div>
+    </footer>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrixRain');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * -100);
+        }
+        
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random() * chars.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        
+        setInterval(draw, 33);
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or respect OS preference
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark' || (currentTheme === null && prefersDarkScheme.matches)) {
+            body.classList.add('dark-theme');
+            themeToggle.textContent = 'Светлая тема';
+        } else {
+            themeToggle.textContent = 'Тёмная тема';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = 'Светлая тема';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = 'Тёмная тема';
+            }
+        });
+        
+        // Responsive canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Terminal typing effect
+        const terminalElements = document.querySelectorAll('.terminal');
+        terminalElements.forEach(element => {
+            const text = element.textContent;
+            element.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            };
+            
+            setTimeout(typeWriter, 200);
+        });
+        
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Video control - show video on hover, image otherwise
+        const heroImage = document.getElementById('heroImage');
+        const heroVideo = document.getElementById('heroVideo');
+        
+        if (heroVideo) {
+            heroVideo.style.display = 'none';
+            
+            const heroMedia = document.querySelector('.hero-media');
+            heroMedia.addEventListener('mouseenter', () => {
+                if (heroVideo) {
+                    heroImage.style.display = 'none';
+                    heroVideo.style.display = 'block';
+                    heroVideo.play().catch(e => console.log('Autoplay prevented'));
+                }
+            });
+            
+            heroMedia.addEventListener('mouseleave', () => {
+                if (heroVideo) {
+                    heroVideo.style.display = 'none';
+                    heroVideo.pause();
+                    heroImage.style.display = 'block';
+                }
+            });
+        }
+        
+        // Glitch effect activation
+        setInterval(() => {
+            const glitches = document.querySelectorAll('.glitch');
+            glitches.forEach(glitch => {
+                glitch.style.opacity = Math.random() > 0.7 ? '0.8' : '1';
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
+
+
